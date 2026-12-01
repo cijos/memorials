@@ -86,7 +86,10 @@ a.ft-card .ft-go { position: absolute; right: 5px; top: 4px; font-size: .7rem; c
 
 /* compact: smaller cards, tighter gaps */
 .ft.ft-compact { --ft-w: 116px; --ft-h: 42px; --ft-gap: 12px; }
-.ft-compact .ft-card .ln, .ft-compact .ft-card .rl { display: none; }
+/* compact: first names only for the living; people who have passed away keep their full name (up to 2 lines) */
+.ft-compact .ft-card:not(.dead) .ln, .ft-compact .ft-card .rl { display: none; }
+.ft-compact .ft-card.dead { max-width: 150px; }
+.ft-compact .ft-card.dead b { -webkit-line-clamp: 2; }
 .ft-compact .ft-card { min-width: 48px; }
 .ft-compact .ft-card { padding: 3px 6px; gap: 5px; border-radius: 8px; }
 .ft-compact .ft-card b { font-size: .7rem; -webkit-line-clamp: 1; }
