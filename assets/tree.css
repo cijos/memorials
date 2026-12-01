@@ -6,20 +6,21 @@
 .ft > .ft-tree { width: max-content; min-width: 100%; }
 
 /* person card */
-.ft-card { position: relative; z-index: 1; width: var(--ft-w); height: var(--ft-h); flex: none; display: flex; align-items: center; gap: 8px;
+.ft-card { position: relative; z-index: 1; width: max-content; min-width: 64px; max-width: var(--ft-w); height: var(--ft-h); flex: none; display: flex; align-items: center; gap: 8px;
   padding: 6px 9px; border-radius: 12px; background: var(--ft-card); border: 1px solid var(--ft-line); text-align: left;
   color: inherit; text-decoration: none; font: inherit; line-height: 1.25; box-sizing: border-box; }
 .ft-card .ft-av { width: 34px; height: 34px; border-radius: 50%; flex: none; object-fit: cover; background: var(--chip, #eee);
   display: grid; place-items: center; font-weight: 600; font-size: .9rem; color: var(--muted, #777); }
 .ft-card .ft-t { min-width: 0; display: grid; }
 .ft-card b { font-size: .82rem; font-weight: 600; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
-.ft-card small { font-size: .7rem; color: var(--muted, #777); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ft-card small { font-size: .7rem; color: var(--muted, #777); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(var(--ft-w) - 20px); }
 .ft-card.dead { background: color-mix(in srgb, var(--ft-card) 70%, var(--chip, #eee)); }
 .ft-card.dead b::after { content: " †"; color: var(--muted, #777); font-weight: 400; }
 .ft-card.ego { border: 2px solid var(--accent, #8a5a2b); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent, #8a5a2b) 18%, transparent); }
 a.ft-card:hover, button.ft-card:hover { border-color: var(--accent, #8a5a2b); }
 button.ft-card { cursor: pointer; }
-a.ft-card .ft-go { position: absolute; right: 6px; top: 4px; font-size: .7rem; color: var(--accent, #8a5a2b); }
+a.ft-card { padding-right: 18px; }
+a.ft-card .ft-go { position: absolute; right: 5px; top: 4px; font-size: .7rem; color: var(--accent, #8a5a2b); }
 
 /* couple: partners side by side joined by a short line */
 .ft-couple { display: inline-flex; align-items: center; position: relative; }
@@ -28,7 +29,7 @@ a.ft-card .ft-go { position: absolute; right: 6px; top: 4px; font-size: .7rem; c
 /* descendants: classic nested-list tree */
 .ft-tree, .ft-tree ul { display: flex; justify-content: center; margin: 0; padding: 0; position: relative; }
 .ft-tree ul { padding-top: var(--ft-gap); }
-.ft-tree li { list-style: none; position: relative; padding: var(--ft-gap) 5px 0; display: flex; flex-direction: column; align-items: center; }
+.ft-tree li { list-style: none; position: relative; padding: var(--ft-gap) 4px 0; display: flex; flex-direction: column; align-items: center; }
 .ft-tree li::before, .ft-tree li::after { content: ""; position: absolute; top: 0; right: 50%; width: 50%; height: var(--ft-gap); border-top: 2px solid var(--ft-line); }
 .ft-tree li::after { right: auto; left: 50%; border-left: 2px solid var(--ft-line); }
 .ft-tree li:only-child::before { display: none; }
@@ -84,7 +85,9 @@ a.ft-card .ft-go { position: absolute; right: 6px; top: 4px; font-size: .7rem; c
 .ft-noanc .ft-cell.has-up::before { display: none; }
 
 /* compact: smaller cards, tighter gaps */
-.ft.ft-compact { --ft-w: 108px; --ft-h: 44px; --ft-gap: 12px; }
+.ft.ft-compact { --ft-w: 116px; --ft-h: 42px; --ft-gap: 12px; }
+.ft-compact .ft-card .ln, .ft-compact .ft-card .rl { display: none; }
+.ft-compact .ft-card { min-width: 48px; }
 .ft-compact .ft-card { padding: 3px 6px; gap: 5px; border-radius: 8px; }
 .ft-compact .ft-card b { font-size: .7rem; -webkit-line-clamp: 1; }
 .ft-compact .ft-card small { font-size: .6rem; }
