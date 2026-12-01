@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//memorials//EN
+BEGIN:VEVENT
+UID:sample-funeral@memorials
+DTSTAMP:20261201T100524Z
+DTSTART;TZID=Asia/Kolkata:20230804T143000
+DTEND;TZID=Asia/Kolkata:20230804T170000
+SUMMARY:Funeral service
+LOCATION:St. Mary's Church\, Kuttanad\, Alappuzha
+URL:https://cijos.github.io/memorials/sample-funeral/
+END:VEVENT
+END:VCALENDAR

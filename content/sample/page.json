@@ -1,0 +1,43 @@
+{
+  "type": "memorial",
+  "sample": true,
+  "name": "Mariamma Varghese",
+  "nickname": "Ammachi",
+  "born": "1938-03-14",
+  "died": "2023-08-02",
+  "place": "Kuttanad, Alappuzha",
+  "epitaph": "She lit the lamp every evening, and somehow it kept all of us warm.",
+  "portrait": "portrait.jpg",
+  "story": [
+    "Mariamma was born in a small house by the water in Kuttanad, the third of seven children. She learned to row a country boat before she learned to write, and she never stopped telling us that the backwaters taught her patience.",
+    "She married Varghese in 1959 and together they built the family home in 1962, a tiled-roof house that still stands among the coconut palms. For more than thirty years she taught at the village primary school, and many in the parish still remember her as \"Mariamma teacher\".",
+    "She sang in the church choir for fifty years, kept a hibiscus garden that the whole lane admired, and never let a visitor leave without a cup of tea and something sweet. In her last years she loved sitting on the veranda, telling her great-grandchildren stories of the floods, the harvests and the long boat races."
+  ],
+  "timeline": [
+    { "year": "1938", "text": "Born in Kuttanad, the third of seven children" },
+    { "year": "1959", "text": "Married Varghese at St. Mary's Church" },
+    { "year": "1962", "text": "Built the family home among the coconut palms" },
+    { "year": "1963–1995", "text": "Taught at the village primary school for 32 years" },
+    { "year": "2009", "text": "Celebrated 50 years of marriage with the whole family" },
+    { "year": "2023", "text": "Passed away peacefully at home, aged 85" }
+  ],
+  "photos": [
+    { "file": "backwaters.jpg", "caption": "Evenings by the backwaters near home" },
+    { "file": "paddy.jpg", "caption": "The paddy fields she worked in as a young bride" },
+    { "file": "church.jpg", "caption": "St. Mary's, where she sang in the choir for fifty years" },
+    { "file": "lamp.jpg", "caption": "The lamp she lit every evening" },
+    { "file": "home.jpg", "caption": "The family home, built in 1962" },
+    { "file": "hibiscus.jpg", "caption": "Her hibiscus garden" }
+  ],
+  "videos": [],
+  "family": [
+    { "relation": "Husband", "name": "Varghese Mathew", "note": "1934 – 2015" },
+    { "relation": "Son", "name": "Thomas Varghese" },
+    { "relation": "Daughter", "name": "Annamma Joseph" },
+    { "relation": "Son", "name": "Jose Varghese" },
+    { "relation": "Grandchildren", "name": "8 grandchildren" },
+    { "relation": "Great-grandchildren", "name": "5 great-grandchildren" }
+  ],
+  "rememberedBy": "her children, grandchildren and great-grandchildren",
+  "listed": false
+}

@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//memorials//EN
+BEGIN:VEVENT
+UID:sample-anniversary@memorials
+DTSTAMP:20261201T100523Z
+DTSTART;TZID=Asia/Kolkata:20240802T180000
+DTEND;TZID=Asia/Kolkata:20240802T200000
+SUMMARY:One year without Ammachi
+LOCATION:St. Mary's Church\, Kuttanad\, Alappuzha
+URL:https://cijos.github.io/memorials/sample-anniversary/
+END:VEVENT
+END:VCALENDAR

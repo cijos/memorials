@@ -1,0 +1,23 @@
+{
+  "type": "event",
+  "sample": true,
+  "memorial": "sample",
+  "kind": "40th day remembrance",
+  "title": "Nalpathu: 40th day prayers",
+  "date": "2023-09-10",
+  "time": "10:00",
+  "venue": { "name": "Family home", "address": "Kuttanad, Alappuzha", "mapUrl": "https://maps.google.com/?q=Kuttanad,+Alappuzha" },
+  "description": [
+    "Holy Mass at the parish church, followed by prayers at the cemetery and lunch at the family home."
+  ],
+  "programme": [
+    { "time": "07:00", "text": "Holy Mass at St. Mary's Church" },
+    { "time": "08:30", "text": "Prayers at the cemetery" },
+    { "time": "12:30", "text": "Lunch at the family home" }
+  ],
+  "cover": "lamp.jpg",
+  "photos": [],
+  "videos": [],
+  "hostedBy": "The Varghese family",
+  "listed": false
+}
