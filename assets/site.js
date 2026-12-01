@@ -50,14 +50,6 @@
     box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${box.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>`;
   }));
 
-  // family tree: start with the highlighted person in the middle
-  document.querySelectorAll('.ft').forEach(ft => {
-    const ego = ft.querySelector('.ego');
-    if (!ego || ft.scrollWidth <= ft.clientWidth) return;
-    const e = ego.getBoundingClientRect(), f = ft.getBoundingClientRect();
-    ft.scrollLeft += e.left + e.width / 2 - (f.left + f.width / 2);
-  });
-
   // lightbox
   const lb = $('#lightbox');
   const items = [...document.querySelectorAll('.gallery .ph')];
