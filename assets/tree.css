@@ -1,0 +1,58 @@
+/* Family tree chart (memorial pages + admin). Cards have a fixed size so connector lines always meet. */
+.ft { --ft-w: 152px; --ft-h: 60px; position: relative; --ft-gap: 22px; --ft-line: var(--line2, #cfc5b5); --ft-card: var(--surface, #fff);
+  overflow-x: auto; overflow-y: hidden; padding: 6px 2px 18px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.ft + .ft { margin-top: 18px; }
+.ft-root { display: flex; flex-direction: column; align-items: center; width: max-content; min-width: 100%; }
+.ft > .ft-tree { width: max-content; min-width: 100%; }
+
+/* person card */
+.ft-card { position: relative; z-index: 1; width: var(--ft-w); height: var(--ft-h); flex: none; display: flex; align-items: center; gap: 8px;
+  padding: 6px 9px; border-radius: 12px; background: var(--ft-card); border: 1px solid var(--ft-line); text-align: left;
+  color: inherit; text-decoration: none; font: inherit; line-height: 1.25; box-sizing: border-box; }
+.ft-card .ft-av { width: 34px; height: 34px; border-radius: 50%; flex: none; object-fit: cover; background: var(--chip, #eee);
+  display: grid; place-items: center; font-weight: 600; font-size: .9rem; color: var(--muted, #777); }
+.ft-card .ft-t { min-width: 0; display: grid; }
+.ft-card b { font-size: .82rem; font-weight: 600; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.ft-card small { font-size: .7rem; color: var(--muted, #777); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ft-card.dead { background: color-mix(in srgb, var(--ft-card) 70%, var(--chip, #eee)); }
+.ft-card.dead b::after { content: " †"; color: var(--muted, #777); font-weight: 400; }
+.ft-card.ego { border: 2px solid var(--accent, #8a5a2b); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent, #8a5a2b) 18%, transparent); }
+a.ft-card:hover, button.ft-card:hover { border-color: var(--accent, #8a5a2b); }
+button.ft-card { cursor: pointer; }
+a.ft-card .ft-go { position: absolute; right: 6px; top: 4px; font-size: .7rem; color: var(--accent, #8a5a2b); }
+
+/* couple: partners side by side joined by a short line */
+.ft-couple { display: inline-flex; align-items: center; position: relative; }
+.ft-join { width: 14px; height: 2px; background: var(--ft-line); flex: none; }
+
+/* descendants: classic nested-list tree */
+.ft-tree, .ft-tree ul { display: flex; justify-content: center; margin: 0; padding: 0; position: relative; }
+.ft-tree ul { padding-top: var(--ft-gap); }
+.ft-tree li { list-style: none; position: relative; padding: var(--ft-gap) 5px 0; display: flex; flex-direction: column; align-items: center; }
+.ft-tree li::before, .ft-tree li::after { content: ""; position: absolute; top: 0; right: 50%; width: 50%; height: var(--ft-gap); border-top: 2px solid var(--ft-line); }
+.ft-tree li::after { right: auto; left: 50%; border-left: 2px solid var(--ft-line); }
+.ft-tree li:only-child::before { display: none; }
+.ft-tree li:only-child::after { border-top: 0; }
+.ft-tree li:first-child::before, .ft-tree li:last-child::after { border: 0 none; }
+.ft-tree li:last-child::before { border-right: 2px solid var(--ft-line); border-radius: 0 8px 0 0; }
+.ft-tree li:first-child::after { border-radius: 8px 0 0 0; }
+.ft-tree:not(.ft-kids) > li { padding-top: 0; }
+.ft-tree:not(.ft-kids) > li::before, .ft-tree:not(.ft-kids) > li::after { display: none; }
+/* line down from the middle of the couple to the children */
+.ft-tree ul::before, .ft-kids::before { content: ""; position: absolute; left: 50%; top: calc(var(--ft-h) / -2); height: calc(var(--ft-gap) + var(--ft-h) / 2);
+  border-left: 2px solid var(--ft-line); margin-left: -1px; }
+.ft-kids { padding-top: var(--ft-gap); }
+
+/* ancestors: 2-column grid so each parent's own parents sit exactly above them */
+.ft-anc { display: grid; column-gap: 14px; row-gap: var(--ft-gap); justify-items: center; align-items: end; }
+.ft-anc.cols-2 { grid-template-columns: 1fr 1fr; }
+.ft-cell { position: relative; display: flex; justify-content: center; width: 100%; }
+.ft-cell.has-up::before { content: ""; position: absolute; left: 50%; margin-left: -1px; top: calc(var(--ft-gap) * -1); height: var(--ft-gap); border-left: 2px solid var(--ft-line); }
+.ft-anc > .ft-col:only-of-type { grid-column: 1; }
+/* join line between the two parents, centre to centre (behind the cards) */
+.ft-cell.l::after { content: ""; position: absolute; left: 50%; width: calc(100% + 14px); top: 50%; border-top: 2px solid var(--ft-line); }
+/* line from a grandparent couple down to their child below */
+.ft-col { display: flex; justify-content: center; width: 100%; }
+.ft-col:empty { min-height: var(--ft-h); }
+
+.ft-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .78rem; color: var(--muted, #777); margin: 4px 0 0; }
